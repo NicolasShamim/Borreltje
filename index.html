@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BORRELTJE</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261203b">
+<link rel="stylesheet" href="styles.css?v=20261203c">
 </head>
 <body>
 
@@ -118,15 +118,27 @@
   <h2 class="section-title reveal" style="font-size:clamp(26px,7vw,48px);">HIGHLIGHT OF THE MONTH</h2>
 
   <div class="highlight-box reveal">
-    <div class="highlight-media">
-      <img src="assets/highlight-november-1.jpg" alt="Selfie van onderen in UA Gebouw K, onder de lichtbalken van een collegezaal" loading="lazy">
-      <span class="highlight-media-tag">Foto</span>
+    <div class="highlight-media-row highlight-media-row--pair">
+      <div class="highlight-media">
+        <img src="assets/highlight-november-1.jpg" alt="Selfie van onderen in UA Gebouw K, onder de lichtbalken van een collegezaal" loading="lazy">
+        <span class="highlight-media-tag">Foto</span>
+      </div>
+      <div class="highlight-media">
+        <video class="highlight-video" autoplay muted loop playsinline preload="metadata">
+          <source src="assets/highlight-november-video.mp4" type="video/mp4">
+        </video>
+        <span class="highlight-media-tag">Video</span>
+        <button class="video-sound" type="button" aria-label="Toggle sound">
+          <span>Sound off</span>
+        </button>
+      </div>
     </div>
 
     <div class="highlight-text">
       <div class="highlight-date">November 2026</div>
       <div class="highlight-meta">
         <span>1 shot</span>
+        <span>00:06</span>
         <span>Antwerp</span>
         <span>Unedited</span>
       </div>

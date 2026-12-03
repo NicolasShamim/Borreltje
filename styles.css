@@ -2044,3 +2044,9 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .upcoming-media img { transition: none; transform: none; }
   .upcoming-item:hover .upcoming-media img { transform: none; }
 }
+
+/* two portrait frames (photo + video): keep them side by side on a phone too */
+@media (max-width: 768px) {
+  .highlight-media-row--pair { flex-direction: row; gap: 8px; }
+  .highlight-media-row--pair .highlight-media { flex: 1 1 0; min-width: 0; width: auto; max-width: none; height: auto; margin: 0; }
+}
