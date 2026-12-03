@@ -21,7 +21,7 @@ if (finePointer) {
   };
   animCursor();
 
-  document.querySelectorAll('a, button, .member-card, .overview-card, .sponsor-card, .honorable-card, .job-meta-item, .highlight-shot, #heroDrop').forEach(el => {
+  document.querySelectorAll('a, button, .member-card, .overview-card, .sponsor-card, .honorable-card, .upcoming-item, .highlight-shot, #heroDrop').forEach(el => {
     el.addEventListener('mouseenter', () => {
       ring.style.transform = 'translate(-50%,-50%) scale(1.8)';
       ring.style.opacity = '0.3';
@@ -65,21 +65,6 @@ document.addEventListener('keydown', e => {
 window.addEventListener('resize', () => {
   if (window.innerWidth > 768) setNav(false);
 });
-
-// ── HIRING BAR ──
-const hiringClose = document.getElementById('hiringClose');
-try {
-  if (localStorage.getItem('brrltje-hiring-dismissed') === '1') {
-    document.body.classList.add('hiring-dismissed');
-  }
-} catch (err) { /* storage blocked — bar just stays up */ }
-
-if (hiringClose) {
-  hiringClose.addEventListener('click', () => {
-    document.body.classList.add('hiring-dismissed');
-    try { localStorage.setItem('brrltje-hiring-dismissed', '1'); } catch (err) {}
-  });
-}
 
 // ── HIGHLIGHT VIDEO SOUND ──
 // Each sound button toggles the video in its own frame, so the archive can

@@ -961,78 +961,10 @@ body > footer p {
    ===================================================================== */
 
 :root {
-  --bar-h: 36px;
   --gold-soft: rgba(201, 168, 76, 0.45);
   --panel: #12120f;
 }
 
-/* ── TOP HIRING BAR ── */
-.hiring-bar {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: var(--bar-h);
-  z-index: 120;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 0 60px;
-  background: linear-gradient(90deg, rgba(201,168,76,0.16), rgba(201,168,76,0.06) 55%, rgba(201,168,76,0.14));
-  border-bottom: 1px solid rgba(201,168,76,0.28);
-  backdrop-filter: blur(10px);
-}
-.hiring-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--gold-light);
-  flex: 0 0 auto;
-  box-shadow: 0 0 0 0 rgba(232,201,122,0.6);
-  animation: pulseDot 2.4s ease-out infinite;
-}
-.hiring-text {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(240,235,224,0.82);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.hiring-text strong { color: var(--gold-light); font-weight: 400; }
-.hiring-sep { color: rgba(201,168,76,0.4); margin: 0 10px; }
-.hiring-loc { color: rgba(138,138,122,0.9); }
-.hiring-cta {
-  margin-left: auto;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(201,168,76,0.4);
-  padding-bottom: 2px;
-  white-space: nowrap;
-  transition: color 0.3s, border-color 0.3s;
-}
-.hiring-cta:hover { color: var(--cream); border-color: var(--cream); }
-.hiring-close {
-  background: none;
-  border: none;
-  color: rgba(138,138,122,0.8);
-  font-size: 18px;
-  line-height: 1;
-  padding: 0 0 2px;
-  cursor: none;
-  transition: color 0.3s;
-  flex: 0 0 auto;
-}
-.hiring-close:hover { color: var(--cream); }
-
-body.hiring-dismissed .hiring-bar { display: none; }
-
-/* nav sits under the bar */
-nav { top: var(--bar-h); }
-body.hiring-dismissed nav { top: 0; }
 .nav-links { gap: 34px; }
 .nav-cta {
   border: 1px solid rgba(201,168,76,0.35);
@@ -1043,394 +975,7 @@ body.hiring-dismissed nav { top: 0; }
 .nav-cta::after { display: none; }
 .nav-cta:hover { background: var(--gold); color: var(--bg) !important; border-color: var(--gold); }
 
-#home { padding-top: 130px; }
-
-/* ── HERO VACANCY PILL ── */
-.hero-vacancy {
-  position: relative;
-  z-index: 2;
-  margin-top: 40px;
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 20px 12px 14px;
-  border: 1px solid rgba(201,168,76,0.3);
-  background: rgba(201,168,76,0.05);
-  text-decoration: none;
-  max-width: 100%;
-  opacity: 0;
-  animation: fadeUp 0.9s 0.9s forwards;
-  transition: border-color 0.35s, background 0.35s;
-}
-.hero-vacancy:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
-.hero-vacancy-badge {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--bg);
-  background: var(--gold);
-  padding: 5px 9px;
-  white-space: nowrap;
-}
-.hero-vacancy-role {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--cream);
-}
-.hero-vacancy-arrow {
-  color: var(--gold);
-  font-size: 14px;
-  transition: transform 0.35s;
-  display: inline-block;
-}
-.hero-vacancy:hover .hero-vacancy-arrow { transform: translateX(5px); }
-
-/* ── VACANCY / JOB POSTING ── */
-#vacancy {
-  padding: 120px 60px;
-  min-height: auto;
-  border-top: 1px solid var(--border);
-}
-.vacancy-intro {
-  margin-top: -22px;
-  margin-bottom: 48px;
-  max-width: 640px;
-  font-size: 19px;
-  line-height: 1.8;
-  color: var(--grey);
-  font-style: italic;
-}
-
-.job-card {
-  border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(28,28,22,0.92) 0%, rgba(14,14,11,0.92) 100%);
-  position: relative;
-}
-.job-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--gold) 0%, rgba(201,168,76,0.35) 45%, transparent 100%);
-}
-
-.job-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 48px;
-  padding: 46px 48px 40px;
-  border-bottom: 1px solid var(--border);
-}
-.job-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  margin-bottom: 18px;
-}
-.job-status-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--gold-light);
-  animation: pulseDot 2.4s ease-out infinite;
-}
-.job-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(40px, 5.5vw, 68px);
-  line-height: 0.95;
-  letter-spacing: 0.03em;
-  color: var(--cream);
-}
-.job-title span {
-  font-family: 'DM Mono', monospace;
-  font-size: 14px;
-  letter-spacing: 0.14em;
-  color: rgba(138,138,122,0.8);
-  vertical-align: middle;
-  margin-left: 10px;
-}
-.job-team {
-  font-size: 17px;
-  color: var(--grey);
-  font-style: italic;
-  margin-top: 10px;
-}
-.job-team strong { color: var(--cream); font-style: normal; font-weight: 400; }
-.job-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin-top: 22px;
-}
-.job-tags li {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(240,235,224,0.65);
-  border: 1px solid rgba(201,168,76,0.18);
-  background: rgba(201,168,76,0.04);
-  padding: 6px 11px;
-}
-.job-tags li.urgent {
-  color: var(--gold-light);
-  border-color: rgba(201,168,76,0.5);
-  background: rgba(201,168,76,0.1);
-}
-
-.job-head-side {
-  flex: 0 0 auto;
-  width: 250px;
-  text-align: right;
-}
-.job-apply {
-  display: block;
-  text-align: center;
-  background: var(--gold);
-  color: var(--bg);
-  border: 1px solid var(--gold);
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  padding: 18px 24px;
-  text-decoration: none;
-  position: relative;
-  overflow: hidden;
-  transition: color 0.3s;
-}
-.job-apply::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--gold-light);
-  transform: translateX(-100%);
-  transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
-}
-.job-apply:hover::before { transform: translateX(0); }
-.job-apply span { position: relative; z-index: 1; }
-.job-apply-note {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  line-height: 1.7;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(138,138,122,0.7);
-  margin-top: 14px;
-}
-
-.job-meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.job-meta-item {
-  background: var(--panel);
-  padding: 22px 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.job-meta-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(201,168,76,0.6);
-}
-.job-meta-val {
-  font-size: 16px;
-  color: var(--cream);
-  line-height: 1.4;
-}
-
-.job-body {
-  display: grid;
-  grid-template-columns: 0.92fr 1fr;
-  gap: 1px;
-  background: var(--border);
-}
-.job-block {
-  background: var(--panel);
-  padding: 32px 38px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.job-block-title {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 400;
-  margin-bottom: 20px;
-}
-.job-block-text {
-  font-size: 18px;
-  line-height: 1.85;
-  color: var(--grey);
-}
-.job-list { list-style: none; }
-.job-list li {
-  position: relative;
-  padding-left: 24px;
-  font-size: 16px;
-  line-height: 1.7;
-  color: rgba(240,235,224,0.78);
-  margin-bottom: 12px;
-}
-.job-list li:last-child { margin-bottom: 0; }
-.job-list li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 12px;
-  width: 12px;
-  height: 1px;
-  background: var(--gold);
-}
-.job-list-soft li { color: var(--grey); font-style: italic; }
-.job-list-soft li::before { background: rgba(201,168,76,0.4); }
-
-.job-steps { list-style: none; counter-reset: none; }
-.job-steps li {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  font-size: 16px;
-  color: rgba(240,235,224,0.78);
-  padding: 11px 0;
-  border-bottom: 1px solid rgba(201,168,76,0.08);
-}
-.job-steps li:last-child { border-bottom: none; }
-.job-steps li span {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  color: rgba(201,168,76,0.55);
-  flex: 0 0 auto;
-}
-
-/* ── VACANCY: limited spots notice ── */
-.job-notice {
-  border-top: 1px solid var(--border);
-  padding: 34px 48px 38px;
-  background:
-    linear-gradient(180deg, rgba(201,168,76,0.05), rgba(201,168,76,0));
-}
-.job-notice-head {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 14px;
-}
-.job-notice-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--gold-light);
-  animation: pulseDot 2.4s ease-out infinite;
-}
-.job-notice-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-}
-.job-notice-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(26px, 3vw, 36px);
-  letter-spacing: 0.05em;
-  line-height: 1;
-  color: var(--cream);
-  font-weight: 400;
-  margin-bottom: 18px;
-}
-.job-notice-text {
-  font-size: 17px;
-  line-height: 1.85;
-  color: var(--grey);
-  max-width: 720px;
-  margin-bottom: 14px;
-}
-.job-notice-text:last-of-type { margin-bottom: 0; }
-.job-notice-text strong {
-  color: var(--gold-light);
-  font-weight: 400;
-}
-.job-notice-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1px;
-  margin-top: 28px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  width: fit-content;
-}
-.job-notice-stat {
-  background: var(--panel);
-  padding: 16px 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.job-notice-stat-val {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 24px;
-  letter-spacing: 0.05em;
-  line-height: 1;
-  color: var(--gold-light);
-}
-.job-notice-stat-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(138,138,122,0.85);
-}
-
-.job-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  padding: 26px 48px;
-  border-top: 1px solid var(--border);
-}
-.job-foot p {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  line-height: 1.85;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: rgba(138,138,122,0.72);
-  max-width: 780px;
-}
-.job-foot-link {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-  text-decoration: none;
-  white-space: nowrap;
-  border-bottom: 1px solid rgba(201,168,76,0.35);
-  padding-bottom: 3px;
-  transition: color 0.3s, border-color 0.3s;
-}
-.job-foot-link:hover { color: var(--cream); border-color: var(--cream); }
+#home { padding-top: 100px; }
 
 /* ── HIGHLIGHT OF THE MONTH (video) ── */
 #highlight {
@@ -1787,45 +1332,14 @@ body.hiring-dismissed nav { top: 0; }
 
 /* ── MOBILE ── */
 @media (max-width: 1080px) {
-  .job-head { flex-direction: column; gap: 32px; }
-  .job-head-side { width: 100%; text-align: left; }
-  .job-apply { display: inline-block; padding: 18px 44px; }
-  .job-body { grid-template-columns: 1fr; }
-  .job-block { padding: 30px 32px 32px; }
   .contact-inner { gap: 56px; }
 }
 
 @media (max-width: 768px) {
-  :root { --bar-h: 34px; }
-
-  .hiring-bar { padding: 0 16px; gap: 10px; }
-  .hiring-text { font-size: 8px; letter-spacing: 0.12em; }
-  .hiring-loc, .hiring-cta { display: none; }
-  .hiring-text span:nth-of-type(2) { display: none; }
-  .hiring-close { margin-left: auto; }
-
   .nav-links { gap: 12px; }
   .nav-cta { padding: 5px 9px; }
 
   #home { padding: 120px 24px 0; }
-  .hero-vacancy { gap: 10px; padding: 10px 14px 10px 10px; flex-wrap: wrap; margin-top: 28px; }
-  .hero-vacancy-role { font-size: 9px; letter-spacing: 0.12em; }
-
-  #vacancy { padding: 80px 20px; }
-  .vacancy-intro { font-size: 17px; }
-  .job-head { padding: 32px 24px 30px; }
-  .job-title span { display: block; margin-left: 0; margin-top: 8px; }
-  .job-meta-item { padding: 18px 22px; }
-  .job-meta-val { font-size: 15px; }
-  .job-block { padding: 26px 24px 28px; }
-  .job-foot p { font-size: 10px; }
-  .job-block-text { font-size: 16px; }
-  .job-list li, .job-steps li { font-size: 15px; }
-  .job-foot { flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px; }
-  .job-notice { padding: 28px 24px 30px; }
-  .job-notice-text { font-size: 16px; }
-  .job-notice-stats { width: 100%; }
-  .job-notice-stat { flex: 1 1 0; min-width: 0; padding: 14px 18px; }
 
   #highlight { padding: 70px 20px 80px; }
   .highlight-box { flex-direction: column; align-items: flex-start; gap: 32px; }
@@ -1846,8 +1360,6 @@ body.hiring-dismissed nav { top: 0; }
   .member-card--single,
   .honorable-card--single,
   .contact-form-wrap,
-  .hiring-dot,
-  .job-status-dot,
   .form-live-dot { animation: none; }
   .member-card--single,
   .honorable-card--single { box-shadow: 0 0 30px rgba(201,168,76,0.26); }
@@ -1913,14 +1425,14 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 
 @media (max-width: 768px) {
   html {
-    scroll-padding-top: calc(var(--bar-h) + 68px);
+    scroll-padding-top: 68px;
     -webkit-text-size-adjust: 100%;
   }
   body { -webkit-tap-highlight-color: rgba(201,168,76,0.15); }
 
   /* the custom cursor is gone down here, so give every control a real one */
-  a, button, .video-sound, .hiring-close, .btn-submit { cursor: pointer; }
-  .member-card, .sponsor-card, .honorable-card, .job-meta-item { cursor: default; }
+  a, button, .video-sound, .btn-submit { cursor: pointer; }
+  .member-card, .sponsor-card, .honorable-card { cursor: default; }
   input, textarea { cursor: text; }
 
   nav { height: 56px; padding: 0 18px; }
@@ -1988,21 +1500,6 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   }
   body.nav-open .nav-scrim { opacity: 1; visibility: visible; }
 
-  /* ── Announcement bar ── */
-  .hiring-bar { padding: 0 14px; gap: 9px; }
-  .hiring-text { font-size: 8.5px; letter-spacing: 0.1em; }
-  .hiring-sep { margin: 0 7px; }
-  .hiring-close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    margin-right: -9px;
-    padding: 0;
-    font-size: 19px;
-  }
-
   /* ── Shared section rhythm ── */
   body > section { min-height: auto; }
   .section-label { font-size: 9px; letter-spacing: 0.24em; gap: 12px; margin-bottom: 14px; }
@@ -2012,64 +1509,14 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   /* ── Hero ── */
   #home {
     min-height: 100svh;
-    padding: 116px 22px 104px;
+    padding: 82px 22px 104px;
   }
   .hero-eyebrow { font-size: 10px; letter-spacing: 0.26em; margin-bottom: 20px; }
   .hero-title { font-size: clamp(76px, 24vw, 130px); }
   .hero-sub { font-size: 17px; margin-top: 24px; }
-  .hero-vacancy {
-    width: 100%;
-    margin-top: 30px;
-    padding: 12px 14px 12px 10px;
-    gap: 10px;
-    flex-wrap: nowrap;
-  }
-  .hero-vacancy-badge { font-size: 8px; padding: 5px 7px; }
-  .hero-vacancy-role { font-size: 9.5px; letter-spacing: 0.1em; }
-  .hero-vacancy-arrow { margin-left: auto; }
   .hero-line { right: 16px; bottom: 18px; gap: 8px; }
   .hero-line span { font-size: 8px; letter-spacing: 0.2em; }
   .hero-line::after { height: 44px; }
-
-  /* ── Vacancy card ── */
-  #vacancy { padding: 72px 18px 78px; }
-  .vacancy-intro { font-size: 17px; margin-bottom: 32px; }
-  .job-head { padding: 30px 22px 28px; gap: 26px; }
-  .job-status { font-size: 9px; letter-spacing: 0.2em; margin-bottom: 14px; }
-  .job-title { font-size: clamp(36px, 11vw, 54px); }
-  .job-title span { font-size: 12px; margin-top: 7px; }
-  .job-team { font-size: 16px; }
-  .job-tags { gap: 6px; margin-top: 18px; }
-  .job-tags li { font-size: 8px; letter-spacing: 0.14em; padding: 6px 9px; }
-  .job-apply {
-    display: block;
-    width: 100%;
-    padding: 18px 20px;
-    font-size: 10px;
-    letter-spacing: 0.24em;
-  }
-  .job-apply-note { font-size: 8.5px; letter-spacing: 0.08em; margin-top: 12px; }
-
-  .job-meta { grid-template-columns: 1fr 1fr; }
-  .job-meta-item { padding: 15px 16px; gap: 5px; }
-  .job-meta-label { font-size: 8px; letter-spacing: 0.18em; }
-  .job-meta-val { font-size: 14px; }
-
-  .job-block { padding: 26px 22px; }
-  .job-block-title { font-size: 9px; letter-spacing: 0.24em; margin-bottom: 16px; }
-  .job-block-text { font-size: 16px; line-height: 1.8; }
-  .job-list li, .job-steps li { font-size: 15px; }
-  .job-steps li { padding: 10px 0; gap: 12px; }
-
-  .job-foot { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px; }
-  .job-notice { padding: 26px 22px 28px; }
-  .job-notice-title { font-size: 24px; }
-  .job-notice-text { font-size: 15.5px; line-height: 1.8; }
-  .job-notice-stats { width: 100%; }
-  .job-notice-stat { flex: 1 1 0; min-width: 0; padding: 13px 14px; }
-  .job-notice-stat-val { font-size: 20px; }
-  .job-notice-stat-label { font-size: 8px; letter-spacing: 0.14em; }
-  .job-foot p { font-size: 9.5px; letter-spacing: 0.09em; line-height: 1.8; }
 
   /* ── Highlight of the month ── */
   #highlight { padding: 66px 18px 74px; }
@@ -2198,10 +1645,8 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 
 /* Very narrow phones — ease off where the two-up grids get cramped. */
 @media (max-width: 380px) {
-  .hero-vacancy-role { font-size: 9px; letter-spacing: 0.06em; }
   .member-name { font-size: 20px; }
   .member-desc { font-size: 11px; }
-  .job-meta-val { font-size: 13px; }
   .sponsor-card.gold .sponsor-logo-text { font-size: 19px; }
 }
 
@@ -2268,7 +1713,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 
 /* ── HERO CUTOUT: the whole figure, uncropped, to the right of the title ── */
 .hero-photo--cutout {
-  top: 130px;
+  top: 100px;
   bottom: 0;
   right: 11vw;
   left: auto;
@@ -2345,7 +1790,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
 .highlight-archive:hover .highlight-archive-arrow { transform: translateX(6px); }
 
 /* the archive page: August's video player came back with it */
-#past { padding: 150px 60px 120px; }
+#past { padding: 114px 60px 120px; }
 .past-back {
   display: inline-block;
   margin-bottom: 44px;
@@ -2440,7 +1885,7 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .highlight-archive-months { grid-column: 1; }
   .highlight-archive-arrow { grid-column: 2; grid-row: 2 / 4; }
 
-  #past { padding: 116px 18px 78px; }
+  #past { padding: 82px 18px 78px; }
   .past-back { margin-bottom: 32px; }
   .past-intro { margin: -18px 0 20px; font-size: 16px; }
   .past-entry { padding: 40px 0; }
@@ -2448,63 +1893,87 @@ body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rota
   .video-sound { bottom: 10px; right: 10px; padding: 9px 13px; font-size: 8.5px; cursor: pointer; }
 }
 
-/* ── Vacancy card: reference photo next to the "Plaatsen beperkt" title ── */
-.job-notice-titlerow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px 32px;
-  margin-bottom: 18px;
+/* ── COMING UP SOON: agenda list above the highlight ── */
+#upcoming {
+  padding: 120px 60px 110px;
+  min-height: auto;
+  border-top: 1px solid var(--border);
 }
-.job-notice-titlerow .job-notice-title { margin-bottom: 0; }
-.job-ref {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding-left: 32px;
-  border-left: 1px solid var(--border);
+.upcoming-list {
+  list-style: none;
+  max-width: 1000px;
+  border-top: 1px solid var(--border);
 }
-.job-ref-photo {
+.upcoming-item {
   position: relative;
-  flex: 0 0 auto;
-  width: 120px;
-  border: 1px solid rgba(201,168,76,0.3);
-  background: #000;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+  padding: 26px 28px 26px 24px;
+  border-bottom: 1px solid var(--border);
+  /* keep .reveal's fade alongside the hover tint */
+  transition: opacity 0.8s ease, transform 0.8s ease, background 0.4s;
 }
-.job-ref-photo img { display: block; width: 100%; height: auto; }
-.job-ref-ring {
+.upcoming-item::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  left: 0; top: -1px; bottom: -1px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold-light), var(--gold));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s cubic-bezier(.2,.7,.3,1);
 }
-.job-ref-ring circle {
-  fill: none;
-  stroke: var(--gold-light);
-  stroke-width: 1.5px;
-  vector-effect: non-scaling-stroke;
-}
-.job-ref-text { display: flex; flex-direction: column; gap: 8px; max-width: 280px; }
-.job-ref-label {
+.upcoming-item:hover { background: linear-gradient(90deg, rgba(201,168,76,0.08), rgba(201,168,76,0) 70%); }
+.upcoming-item:hover::before { transform: scaleY(1); }
+.upcoming-index {
   font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.2em;
   color: rgba(201,168,76,0.6);
 }
-.job-ref-val {
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--grey);
-  font-style: italic;
+.upcoming-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--cream);
+  transition: transform 0.4s cubic-bezier(.2,.7,.3,1), color 0.4s;
 }
-.job-ref-val strong { color: var(--cream); font-style: normal; font-weight: 400; }
+.upcoming-item:hover .upcoming-title { color: var(--gold-light); transform: translateX(6px); }
+.upcoming-q { color: var(--gold); margin-left: 0.08em; }
+.upcoming-detail {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--grey);
+}
+.upcoming-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gold-light);
+  border: 1px dashed rgba(201,168,76,0.55);
+  background: rgba(201,168,76,0.06);
+  padding: 6px 11px;
+}
 
 @media (max-width: 768px) {
-  .job-notice-titlerow { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .job-ref { gap: 14px; padding-left: 0; border-left: 0; }
-  .job-ref-photo { width: 100px; }
-  .job-ref-val { font-size: 15px; }
+  #upcoming { padding: 72px 18px 78px; }
+  .upcoming-item {
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 10px;
+    row-gap: 12px;
+    padding: 20px 12px 20px 12px;
+  }
+  .upcoming-index { font-size: 9px; letter-spacing: 0.14em; }
+  .upcoming-title { font-size: clamp(26px, 8.4vw, 34px); }
+  .upcoming-detail { font-size: 15px; margin-top: 4px; }
+  .upcoming-tag { grid-column: 2; justify-self: start; font-size: 8px; letter-spacing: 0.16em; padding: 5px 9px; }
 }
